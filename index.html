@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#25D366">
+  <title>WA Tools - WhatsApp Tools</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="icons/icon-192.png" alt="WA Tools Logo" class="logo-img">
+      <h1>WA Tools</h1>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Direct Message Tool -->
+    <section class="tool-section">
+      <h2>Direct WhatsApp Message</h2>
+      <form id="waForm">
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" placeholder="+923XXXXXXXXX" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message" placeholder="Type your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <!-- Placeholder for future tools -->
+    <section class="tool-section">
+      <h2>Other WA Tools</h2>
+      <div class="tools-grid">
+        <div class="tool-card">View Status</div>
+        <div class="tool-card">Auto Reply</div>
+        <div class="tool-card">Message Scheduler</div>
+        <div class="tool-card">Group Tools</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 WA Tools. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js')
+        .then(() => console.log('Service Worker registered'))
+        .catch((err) => console.error('Service Worker registration failed:', err));
+    }
+  </script>
+</body>
+</html>
